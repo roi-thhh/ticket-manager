@@ -63,3 +63,13 @@ elif page == "Admin Dashboard":
         
         st.subheader("Detailed Records")
         st.dataframe(df)
+        st.divider() # Adds a nice visual line
+        st.subheader("Database Management")
+        
+        # A button to clear the database
+        if st.button("🚨 Clear All Data"):
+            # Overwrite the file with just the empty headers
+            empty_df = pd.DataFrame(columns=["Name", "Phone", "Action", "Ticket_Count"])
+            empty_df.to_csv(DATA_FILE, index=False)
+            st.success("Database has been successfully reset!")
+            st.rerun() # Refreshes the page to show the empty table
